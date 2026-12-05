@@ -23,15 +23,16 @@ import app.morphe.util.copyResources
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/updates/UpdateCheckerPatch;"
 
-// The about page of RLX Patches looks up the latest release of the patches, which a build of the mod does
-// not offer: the mod checks for its own builds instead.
+// The about page of RLX Patches looks up the latest release of the patches and offers the notice of new
+// RLX releases, which a build of the mod does not offer: the mod checks for its own builds instead.
 private const val RLX_ABOUT_PAGE_CLASS =
     "Lapp/morphe/extension/shared/settings/preference/about/RlxAboutPage;"
 
 private const val PREFERENCE_CLASS =
     "app.morphe.extension.youtube.settings.preference.UpdateCheckPreference"
 
-// Sorted by key in the root menu: right below "About" (00_about).
+// A screen in no section: RLX Patches 2.6.0 and later put it at the end of the App section, after Privacy
+// (earlier: sorted by key, right below "About").
 private const val SCREEN_KEY = "morphe_settings_screen_00_updates"
 
 // The update channels. Written into the arrays of the app here: the settings patch does not add the
@@ -151,6 +152,9 @@ val updateCheckerPatch = bytecodePatch(
         mutableClassDefByOrNull(RLX_ABOUT_PAGE_CLASS)?.methods
             ?.firstOrNull { it.name == "fetchLatestVersion" }
             ?.returnEarly()
+        mutableClassDefByOrNull(RLX_ABOUT_PAGE_CLASS)?.methods
+            ?.firstOrNull { it.name == "offersUpdateNotice" }
+            ?.returnEarly(false)
 
         YouTubeActivityOnCreateFingerprint.method.addInstruction(
             0,

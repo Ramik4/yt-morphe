@@ -234,40 +234,25 @@ public final class UpdateCheckerPatch {
                 json.optString("changelog")).trim();
         final CharSequence message = styledChangelog(version, str("morphe_update_install_note"), changelog);
 
-        var dialogPair = CustomDialog.create(
-                activity,
-                str("morphe_update_dialog_title"),      // Title.
-                message,                                 // Message.
-                null,                                    // No EditText.
-                str("morphe_update_dialog_download"),   // OK button text.
-                () -> {                                  // OK button action.
+        CustomDialog dialog = new CustomDialog.Builder(activity)
+                .setTitle(str("morphe_update_dialog_title"))
+                .setMessage(message)
+                .setOkButton(str("morphe_update_dialog_download"), () -> {
                     openUrl(activity, apkUrl);
                     // The browser downloads the APK, which is not installed by itself.
                     Utils.showToastLong(str("morphe_update_install_note"));
-                },
-                () -> {},                                // Cancel: remind later.
-                str("morphe_update_dialog_skip"),       // Neutral button text.
-                () -> SKIPPED_BUILD.save(latest),        // Neutral: skip this build.
-                true                                     // Dismiss on neutral click.
-        );
+                })
+                .setCancelButton() // Remind later.
+                .setNeutralButton(str("morphe_update_dialog_skip"), () -> SKIPPED_BUILD.save(latest))
+                .build();
 
         // The Cancel button uses the system language; the dialog itself uses the app language.
-        final String later = str("morphe_update_dialog_later");
-        final String okText = str("morphe_update_dialog_download");
-        final String skipText = str("morphe_update_dialog_skip");
-        final Button[] buttons = new Button[3]; // Download, Later, Skip.
-        forEachButton(dialogPair.second, button -> {
-            final String text = String.valueOf(button.getText());
-            if (text.equals(okText)) buttons[0] = button;
-            else if (text.equals(skipText)) buttons[2] = button;
-            else {
-                button.setText(later);
-                buttons[1] = button;
-            }
-        });
-        stackButtons(activity, buttons);
+        final Button laterButton = dialog.getCancelButton();
+        if (laterButton != null) laterButton.setText(str("morphe_update_dialog_later"));
+        // Download, Later, Skip.
+        stackButtons(activity, new Button[]{dialog.getOkButton(), laterButton, dialog.getNeutralButton()});
 
-        Utils.showDialog(activity, dialogPair.first);
+        Utils.showDialog(activity, dialog.getDialog());
     }
 
     /**
@@ -292,19 +277,12 @@ public final class UpdateCheckerPatch {
                 json == null ? "" : json.optString("changelog")).trim();
         final CharSequence message = styledChangelog(currentVersion(json), str("morphe_update_install_note"), changelog);
 
-        var dialogPair = CustomDialog.create(
-                activity,
-                str("morphe_update_latest"),            // Title.
-                message,                                 // Message.
-                null,                                    // No EditText.
-                null,                                    // OK button text: "OK".
-                () -> {},                                // OK button action.
-                null,                                    // No Cancel button.
-                null,                                    // No Neutral button.
-                null,
-                false
-        );
-        Utils.showDialog(activity, dialogPair.first);
+        CustomDialog dialog = new CustomDialog.Builder(activity)
+                .setTitle(str("morphe_update_latest"))
+                .setMessage(message)
+                .setOkButton()
+                .build();
+        Utils.showDialog(activity, dialog.getDialog());
     }
 
     /**
@@ -333,11 +311,15 @@ public final class UpdateCheckerPatch {
     private static void stackButtons(Activity activity, Button[] buttons) {
         try {
             for (Button button : buttons) if (button == null) return;
-            ViewGroup row = (ViewGroup) buttons[0].getParent();
-            ViewGroup container = (ViewGroup) row.getParent();
+            // The buttons are in a row of the button container, or in the container itself when they do not
+            // fit in a row.
+            ViewGroup parent = (ViewGroup) buttons[0].getParent();
+            ViewGroup container = parent instanceof LinearLayout layout
+                    && layout.getOrientation() == LinearLayout.HORIZONTAL
+                    ? (ViewGroup) parent.getParent() : parent;
             container.removeAllViews();
             for (int i = 0; i < buttons.length; i++) {
-                ((ViewGroup) buttons[i].getParent()).removeView(buttons[i]);
+                if (buttons[i].getParent() instanceof ViewGroup group) group.removeView(buttons[i]);
                 buttons[i].setLayoutParams(new LinearLayout.LayoutParams(
                         LinearLayout.LayoutParams.MATCH_PARENT, Dim.dp(36)));
                 if (i > 0) {
@@ -353,14 +335,6 @@ public final class UpdateCheckerPatch {
         }
     }
 
-    private static void forEachButton(View view, java.util.function.Consumer<Button> action) {
-        if (view instanceof Button) {
-            action.accept((Button) view);
-        } else if (view instanceof ViewGroup) {
-            ViewGroup group = (ViewGroup) view;
-            for (int i = 0; i < group.getChildCount(); i++) forEachButton(group.getChildAt(i), action);
-        }
-    }
 
     /**
      * Section titles of the changelog are bold with a thin, faint rule under them, like the
