@@ -31,8 +31,8 @@ private const val RLX_ABOUT_PAGE_CLASS =
 private const val PREFERENCE_CLASS =
     "app.morphe.extension.youtube.settings.preference.UpdateCheckPreference"
 
-// A screen in no section: RLX Patches 2.6.0 and later put it into the About section at the end of the
-// settings, above About (earlier: sorted by key, right below "About").
+// A screen in no section: RLX Patches 2.6.0 and later put it at the end of the App section, after Privacy
+// (earlier: sorted by key, right below "About").
 private const val SCREEN_KEY = "morphe_settings_screen_00_updates"
 
 // The update channels. Written into the arrays of the app here: the settings patch does not add the

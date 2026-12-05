@@ -38,7 +38,7 @@ The changelog is generated from the Morphe changelog included in RLX Patches (Yo
 
 | File | Purpose |
 |---|---|
-| `addons/rlx/` | Changes of the mod to RLX Patches files (`git apply` patches, applied in name order; skipped once RLX Patches includes them, the build fails if one no longer applies): `theme-default-colors.patch` (the Theme option `inAppDefaultColors`). RLX Patches 2.6.0 puts the Updates screen into the About section at the end of the settings itself |
+| `addons/rlx/` | Changes of the mod to RLX Patches files (`git apply` patches, applied in name order; skipped once RLX Patches includes them, the build fails if one no longer applies): `theme-default-colors.patch` (the Theme option `inAppDefaultColors`). RLX Patches 2.6.0 puts the Updates screen at the end of the App section itself |
 | `extras/` | Additional patches: update check and experimental notice. Strings of `extras/strings/<locale>/` are appended to the YouTube ones (the build fails if RLX Patches already has one of them). The update checker also turns off the patches update check of the RLX about page |
 
 Variant options (package, theme colors) are set in `build_variant` calls of `.github/workflows/release.yml`. Settings, icons and theme defaults come from RLX Patches (`rlx/defaults.json` there).
