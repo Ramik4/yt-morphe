@@ -14,6 +14,14 @@
 
 - When a task is done, commit and push, then open a pull request to `main` and merge it right away (no need to ask). The owner may forget to merge.
 
+## Writing
+
+- No long dash (—) anywhere: posts, release notes, translations (`changelog/*.md`), README, commits and pull
+  requests. Use a hyphen (-) or a colon.
+- 4PDA post (`notes/4pda-post.txt`, same layout in YT Morphe and YT Music Morphe): rules in `.github/MAINTAINING.md`,
+  "4PDA post" (no empty line between two spoilers, the file of each variant right below its line, RLX Patches
+  linked in the credits).
+
 ## Release notes (owner's rules, for every release)
 
 - Order: the install note (`ⓘ …`) under the title, `## ✨ New features`, `## 🌟 Mod features`
