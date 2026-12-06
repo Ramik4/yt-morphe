@@ -6,7 +6,7 @@
 
 [spoiler=✔ Что нового в моде »]
 
-• Настройки сгруппированы по разделам, как в YouTube: Контент, Воспроизведение, Интеграции, Приложение, Прочие; «Персонализация RLX» — первая в разделе «Приложение»
+• Настройки сгруппированы по разделам, как в YouTube: Контент, Воспроизведение, Интеграции, Приложение, Прочие; «Персонализация RLX» - первая в разделе «Приложение»
 • Новый патч «Трансляция» и патч «Старое поведение трансляции»
 • Новый патч «Кнопки действий Shorts»
 • Новый патч «Открывать полученные ссылки»
@@ -34,8 +34,7 @@
 
 [size=1]ⓘ Подмена видеопотоков использует настройки Morphe по умолчанию. Если возникнут проблемы с воспроизведением, воспользуйтесь инструкциями ниже в разделе Помощь »[/size]
 
-[/spoiler]
-[spoiler=★ Особенности мода »]
+[/spoiler][spoiler=★ Особенности мода »]
 
 ✓ RLX Patches: все патчи Morphe для YouTube с настройками, значками и рекомендуемыми параметрами RLX
 ✓ Закадровый перевод от Google и Yandex (VoT)
@@ -45,7 +44,7 @@
 ✓ Дополнительная клон-версия с Dynamic Island на поддерживаемых устройствах
 ✓ Проверка обновлений в приложении, со стабильным и тестовым каналами
 
-[right][size=1][i]» powered by[/i] [b]Morphe Patches[/b] & [b]RLX Patches[/b]
+[right][size=1][i]» powered by[/i] [b]Morphe[/b] & [b][URL=https://github.com/Ramik4/rlx-patches]RLX Patches[/URL][/b]
 [i]» VoT patches by[/i] [b]Jav1x, MarcaD, Anddea, Sasha[/b]
 [i]» save to device patch by[/i] [b]Lavin, Ramik[/b]
 [i]» extra features & patched by[/i] [b]Ramik ☆[/b][/size][/right]
@@ -53,9 +52,9 @@
 [center][b]Скачать ↆ Download[/b][/center]
 
 ▷ Amoled [b][color="#ff0040"]YouTube Morphe v21.47.483[/color][/b] RLX 2.6.0+VoT Mod ✓
-
+[attachment="ID:YT_Morphe-v21.47.483_RLX-v2.6.0_Amoled.apk"]
 ▷ Original [b][color="#ff0040"]YouTube Morphe v21.47.483[/color][/b] RLX 2.6.0+VoT Mod (Clone) ✓
-
+[attachment="ID:YT_Morphe-v21.47.483_RLX-v2.6.0_Original_BBK.apk"]
 [spoiler=☑ Информация о моде »]
 
 [b]• Android:[/b] 10+ (10–17)
@@ -63,15 +62,14 @@
 [b]• Языки:[/b] Все / Full Languages
 [b]• Название:[/b] YouTube RLX [size=1](по умолчанию)[/size], YouTube, YouTube Premium, YouTube X, YouTube Morphe, YT Morphe, YT RLX
 [b]• Иконка:[/b] RLX Red [size=1](по умолчанию)[/size], RLX Green, RLX Layered, YouTube (original), YT Analogue, YT Cake, YT Metal
-[b]• Логотип заготовка:[/b] RLX Red YouTube [size=1](по умолчанию)[/size], RLX Green YouTube, RLX Red Premium, RLX Green Premium, YouTube (original), Premium (original)
+[b]• Логотип в шапке:[/b] RLX Red YouTube [size=1](по умолчанию)[/size], RLX Green YouTube, RLX Red Premium, RLX Green Premium, YouTube (original), Premium (original)
 [b]• Тема (версии):[/b] Amoled (чисто чёрная / белая), Original (современная тёмная / мягкая светлая) + Material You + Разные
 [b]• Voice over Translate:[/b] Google, Yandex VoT
 [b]• Dynamic Island:[/b] Для BBK (cn): vivo, iqoo, oppo, oneplus
 
 [size=1]ⓘ Название приложения, иконку, логотип в шапке, тему оформления и макет интерфейса можно изменить и настроить как угодно: Настройки (RLX) > Приложение > Персонализация RLX ⫶[/size]
 
-[/spoiler]
-[spoiler=⊕ Помощь »]
+[/spoiler][spoiler=⊕ Помощь »]
 
 [b]⊕ Для работы модов требуется MicroG:[/b]
 [b]✔ [color="#ff0040"]MicroG RE[/color][/b] [size=1](by WSTxda)[/size]
